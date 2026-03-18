@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Shortlist - HR Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">📋</span>
+                <h1>Resume Shortlist</h1>
+            </div>
+            <p class="subtitle">AI-Powered Candidate Screening</p>
+        </header>
+
+        <main class="main-content">
+            <section class="upload-section">
+                <div class="card">
+                    <h2><span class="icon">📤</span> Upload Resume</h2>
+                    <div class="drop-zone" id="dropZone">
+                        <div class="drop-content">
+                            <span class="upload-icon">📁</span>
+                            <p>Drag & drop your file here</p>
+                            <p class="or">or</p>
+                            <button class="btn btn-primary" id="browseBtn">Browse Files</button>
+                            <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt" hidden>
+                            <p class="formats">Supports: PDF, DOC, DOCX, TXT</p>
+                        </div>
+                    </div>
+                    <div class="file-preview" id="filePreview" style="display: none;">
+                        <div class="file-info">
+                            <span class="file-icon">📄</span>
+                            <span class="file-name" id="fileName"></span>
+                        </div>
+                        <button class="btn btn-remove" id="removeFileBtn">Remove</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="keywords-section">
+                <div class="card">
+                    <h2><span class="icon">🔑</span> Required Keywords</h2>
+                    <div class="keyword-input-wrapper">
+                        <div class="keyword-tags" id="keywordTags"></div>
+                        <div class="input-container">
+                            <input
+                                type="text"
+                                id="keywordInput"
+                                placeholder="Type keyword and press Enter"
+                                class="keyword-input"
+                            >
+                            <button class="btn btn-add" id="addKeywordBtn">+</button>
+                        </div>
+                    </div>
+                    <div class="suggestions">
+                        <p class="suggestions-title">💡 Common keywords:</p>
+                        <div class="suggestion-chips">
+                            <span class="chip" data-keyword="JavaScript">JavaScript</span>
+                            <span class="chip" data-keyword="Python">Python</span>
+                            <span class="chip" data-keyword="React">React</span>
+                            <span class="chip" data-keyword="Node.js">Node.js</span>
+                            <span class="chip" data-keyword="SQL">SQL</span>
+                            <span class="chip" data-keyword="AWS">AWS</span>
+                            <span class="chip" data-keyword="Docker">Docker</span>
+                            <span class="chip" data-keyword="Agile">Agile</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="action-section">
+                <button class="btn btn-analyze" id="analyzeBtn" disabled>
+                    <span class="btn-icon">🔍</span>
+                    Analyze Resume
+                    <span class="btn-loader" style="display: none;">
+                        <span class="spinner"></span>
+                    </span>
+                </button>
+            </section>
+
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="card results-card">
+                    <h2><span class="icon">📊</span> Analysis Results</h2>
+                    <div class="result-header">
+                        <div class="result-status" id="resultStatus">
+                            <span class="status-icon"></span>
+                            <span class="status-text"></span>
+                        </div>
+                        <div class="match-score" id="matchScore">
+                            <span class="score-circle">
+                                <span class="score-value" id="scoreValue">0%</span>
+                            </span>
+                            <span class="score-label">Match Score</span>
+                        </div>
+                    </div>
+                    <div class="result-details">
+                        <div class="matched-keywords">
+                            <h3>✅ Matched Keywords</h3>
+                            <div class="keyword-list" id="matchedKeywords"></div>
+                        </div>
+                        <div class="missing-keywords">
+                            <h3>❌ Missing Keywords</h3>
+                            <div class="keyword-list" id="missingKeywords"></div>
+                        </div>
+                    </div>
+                    <div class="resume-preview">
+                        <h3>📄 Resume Content Preview</h3>
+                        <div class="content-box" id="resumeContent"></div>
+                    </div>
+                    <div class="actions">
+                        <button class="btn btn-secondary" id="newAnalysisBtn">New Analysis</button>
+                        <button class="btn btn-primary" id="downloadReportBtn">📥 Download Report</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Resume Shortlist Portal &copy; 2026</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
